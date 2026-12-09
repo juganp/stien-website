@@ -1,0 +1,80 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { Component } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
+import { EnquiryListService } from '../../../core/services/enquiry-list.service';
+import { HeaderComponent } from './header.component';
+
+@Component({ standalone: true, template: '' })
+class BlankComponent {}
+
+describe('HeaderComponent', () => {
+  let fixture: ComponentFixture<HeaderComponent>;
+  let element: HTMLElement;
+
+  const menu = () => element.querySelector('#site-menu');
+  const click = (selector: string) => {
+    element.querySelector<HTMLElement>(selector)!.click();
+    fixture.detectChanges();
+  };
+
+  beforeEach(() => {
+    localStorage.removeItem('stien-enquiry-list');
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', component: BlankComponent }]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
+    });
+    fixture = TestBed.createComponent(HeaderComponent);
+    element = fixture.nativeElement;
+    document.body.appendChild(element);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => element.remove());
+
+  it('opens the menu and closes it with Close', () => {
+    expect(menu()).toBeNull();
+    click('[data-test="menu-open"]');
+    expect(menu()).not.toBeNull();
+    click('[data-test="menu-close"]');
+    expect(menu()).toBeNull();
+  });
+
+  it('closes the menu on Escape', () => {
+    click('[data-test="menu-open"]');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+
+    expect(menu()).toBeNull();
+  });
+
+  it('closes the menu on a click outside the header', () => {
+    click('[data-test="menu-open"]');
+    document.body.click();
+    fixture.detectChanges();
+
+    expect(menu()).toBeNull();
+  });
+
+  it('closes the menu when the page changes', async () => {
+    click('[data-test="menu-open"]');
+    await TestBed.inject(Router).navigateByUrl('/catalogue');
+    fixture.detectChanges();
+
+    expect(menu()).toBeNull();
+  });
+
+  it('shows the enquiry list count only when something is listed', () => {
+    const button = () => element.querySelector('[data-test="enquiry-list"]')!.textContent!;
+    expect(button()).not.toContain('·');
+
+    TestBed.inject(EnquiryListService).add({ code: 'BK', name: 'Beaker', size: '250 ml' });
+    fixture.detectChanges();
+
+    expect(button()).toContain('· 1');
+  });
+});

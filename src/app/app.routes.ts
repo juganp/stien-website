@@ -3,10 +3,11 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent)
+    loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent),
   },
+  { path: 'products', redirectTo: 'catalogue' },
   {
-    path: 'products',
-    loadComponent: () => import('./features/products/products-coming-soon/products-coming-soon.component').then(m => m.ProductsComingSoonComponent)
-  }
+    path: '**',
+    loadComponent: () => import('./shared/components/not-found/not-found.component').then(m => m.NotFoundComponent),
+  },
 ];

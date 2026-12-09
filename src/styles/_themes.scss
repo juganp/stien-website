@@ -1,92 +1,53 @@
-// ─── Theme CSS Custom Properties ─────────────────────────────────────────────
-// Light theme is DEFAULT (no class needed)
-// Dark theme applied via [data-theme="dark"] on <html>
-
+// Colours mirror the Figma "Stien / Color" variables. Change them there first.
 :root,
-[data-theme="light"] {
-  --color-base:             #F5F3FF;
-  --color-base-alt:         #EDE9FF;
-  --color-surface-1:        rgba(255,255,255,0.72);
-  --color-surface-2:        rgba(255,255,255,0.88);
-  --color-surface-3:        #FFFFFF;
-  --color-text-primary:     #1A162E;
-  --color-text-secondary:   #3D3560;
-  --color-text-tertiary:    #7A70A0;
-  --color-text-disabled:    #B8B0D0;
-  --color-text-inverse:     #FFFFFF;
-  --color-border:           rgba(26,22,46,0.10);
-  --color-border-strong:    rgba(200,151,255,0.40);
-  --color-accent-primary:   #C897FF;
-  --color-accent-primary-hover: #B77FFF;
-  --color-accent-secondary: #99D5FF;
-  --color-accent-secondary-hover: #7DC8FF;
-  --color-hover:            rgba(200,151,255,0.10);
-  --color-active:           rgba(200,151,255,0.20);
-  --color-shadow:           rgba(26,22,46,0.12);
-  --color-shadow-strong:    rgba(26,22,46,0.22);
-  --color-glow:             rgba(200,151,255,0.25);
-  --color-glow-cyan:        rgba(153,213,255,0.20);
-  --color-glow-hover:       rgba(200,151,255,0.60);
-  --color-glow-cyan-hover:  rgba(153,213,255,0.44);
-  --color-card-hover-bg:    rgba(242,238,255,0.97);
-
-  // Nav
-  --nav-bg:                 rgba(245,243,255,0.90);
-  --nav-border:             rgba(26,22,46,0.08);
-
-  // Gradient backgrounds
-  --grad-hero: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200,151,255,0.18) 0%, transparent 60%),
-               radial-gradient(ellipse 50% 40% at 80% 50%, rgba(153,213,255,0.12) 0%, transparent 50%),
-               #F5F3FF;
-
-  // Headline gradient — darker for light theme readability
-  --grad-headline-start: #6B21D6;
-  --grad-headline-end:   #0369A1;
-
-  // Logo
-  --logo-src:               url('/assets/stien-logo-color.png');
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #f7f6f2;
+  --bg-subtle: #eceaf7;
+  --bg-brand: #5450a4;
+  --text-primary: #24213b;
+  --text-secondary: #625f73;
+  --text-brand: #5450a4;
+  --text-on-brand: #f7f6f2;
+  --border-default: #8a8699;
+  --border-soft: #d5d1e5;
+  --border-brand: #5450a4;
+  --action-primary: #5450a4;
+  --action-on-primary: #f7f6f2;
+  --action-primary-hover: #24213b;
+  --action-secondary: #eceaf7;
+  --action-on-secondary: #24213b;
+  --action-secondary-hover: #d5d1e5;
+  --focus-ring: #5450a4;
+  --status-error: #b42318;
+  --header-fill: rgb(255 255 255 / 88%);
+  --card-fill: rgb(255 255 255 / 62%);
+  --shadow: rgb(36 33 59 / 10%);
 }
 
-[data-theme="dark"] {
-  --color-base:             #1A162E;
-  --color-base-alt:         #221D38;
-  --color-surface-1:        rgba(255,255,255,0.05);
-  --color-surface-2:        rgba(255,255,255,0.09);
-  --color-surface-3:        rgba(255,255,255,0.14);
-  --color-text-primary:     #FFFFFF;
-  --color-text-secondary:   #E8D5FF;
-  --color-text-tertiary:    #A098B8;
-  --color-text-disabled:    #5C5475;
-  --color-text-inverse:     #1A162E;
-  --color-border:           rgba(200,151,255,0.18);
-  --color-border-strong:    rgba(153,213,255,0.28);
-  --color-accent-primary:   #C897FF;
-  --color-accent-primary-hover: #D9ACFF;
-  --color-accent-secondary: #99D5FF;
-  --color-accent-secondary-hover: #B0DEFF;
-  --color-hover:            rgba(200,151,255,0.12);
-  --color-active:           rgba(200,151,255,0.22);
-  --color-shadow:           rgba(0,0,0,0.40);
-  --color-shadow-strong:    rgba(0,0,0,0.60);
-  --color-glow:             rgba(200,151,255,0.35);
-  --color-glow-cyan:        rgba(153,213,255,0.30);
-  --color-glow-hover:       rgba(200,151,255,0.55);
-  --color-glow-cyan-hover:  rgba(153,213,255,0.40);
-  --color-card-hover-bg:    rgba(255,255,255,0.18);
-
-  // Nav
-  --nav-bg:                 rgba(26,22,46,0.90);
-  --nav-border:             rgba(200,151,255,0.12);
-
-  // Gradient backgrounds
-  --grad-hero: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200,151,255,0.25) 0%, transparent 60%),
-               radial-gradient(ellipse 50% 40% at 80% 50%, rgba(153,213,255,0.15) 0%, transparent 50%),
-               #1A162E;
-
-  // Headline gradient — light on dark
-  --grad-headline-start: #C897FF;
-  --grad-headline-end:   #99D5FF;
-
-  // Logo
-  --logo-src:               url('/assets/stien-logo-white.png');
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #24213b;
+  --bg-surface: #24213b;
+  --bg-subtle: #322e52;
+  --bg-brand: #1b1930;
+  --text-primary: #f7f6f2;
+  --text-secondary: #d5d1e5;
+  --text-brand: #eceaf7;
+  --text-on-brand: #f7f6f2;
+  --border-default: #8e8aa3;
+  --border-soft: #625f73;
+  --border-brand: #eceaf7;
+  --action-primary: #eceaf7;
+  --action-on-primary: #24213b;
+  --action-primary-hover: #d5d1e5;
+  --action-secondary: #625f73;
+  --action-on-secondary: #f7f6f2;
+  --action-secondary-hover: #5450a4;
+  --focus-ring: #eceaf7;
+  --status-error: #ff8a80;
+  --header-fill: rgb(36 33 59 / 92%);
+  --card-fill: rgb(255 255 255 / 5%);
+  --shadow: rgb(0 0 0 / 35%);
 }
