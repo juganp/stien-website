@@ -24,11 +24,20 @@ describe('CatalogService', () => {
   afterEach(() => http.verify());
 
   it('sends only the filters that are set', () => {
-    service.families({ search: ' beaker ', capacity: '', featured: true, pageSize: 4 }).subscribe();
+    service.families({ search: ' beaker ', capacity: [], featured: true, pageSize: 4 }).subscribe();
 
     const request = http.expectOne(r => r.url === `${api}/families`);
     expect(request.request.params.keys().sort()).toEqual(['featured', 'pageSize', 'search']);
     expect(request.request.params.get('search')).toBe('beaker');
+    request.flush(page(null));
+  });
+
+  it('repeats a parameter for every ticked value', () => {
+    service.families({ familyId: ['a', 'b'], capacity: ['250 ml'] }).subscribe();
+
+    const request = http.expectOne(r => r.url === `${api}/families`);
+    expect(request.request.params.getAll('familyId')).toEqual(['a', 'b']);
+    expect(request.request.params.getAll('capacity')).toEqual(['250 ml']);
     request.flush(page(null));
   });
 

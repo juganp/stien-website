@@ -1,0 +1,94 @@
+<section class="section">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Catalogue</p>
+      <h1>Explore the product range</h1>
+      <p class="lead">Search by product name or code and narrow by category.</p>
+    </header>
+
+    <label class="visually-hidden" for="catalogue-search">Search products by name or code</label>
+    <input id="catalogue-search" class="search" type="search" autocomplete="off" placeholder="Search products by name or code"
+      [value]="filters().search" (input)="search($any($event.target).value)">
+
+    <div class="browse">
+      <app-filter-panel class="column" [tree]="tree()" [capacities]="capacities()" [selected]="filters()"
+        (toggled)="toggle($event)" (cleared)="clear()" />
+
+      <div class="results">
+        <div class="toolbar">
+          <button type="button" class="filters-button" [attr.aria-expanded]="sheetOpen()" (click)="sheetOpen.set(true)">
+            Filters@if (chips().length) { ({{ chips().length }}) }
+          </button>
+          <p class="muted" aria-live="polite">
+            @if (results().status === 'ready') {
+              Showing {{ results().items.length }} of {{ results().total }} product families
+            }
+          </p>
+          @for (chip of chips(); track chip.kind + chip.value) {
+            <button type="button" class="chip" [attr.aria-label]="'Remove filter ' + chip.label" (click)="toggle(chip)">
+              {{ chip.label }} ✕
+            </button>
+          }
+        </div>
+
+        @switch (results().status) {
+          @case ('loading') {
+            <div class="state" role="status">
+              <h2>Loading product families…</h2>
+              <p class="muted">Fetching the latest published catalogue.</p>
+            </div>
+          }
+          @case ('error') {
+            <div class="state state--error" role="alert">
+              <h2>Catalogue unavailable</h2>
+              <p class="muted">We could not load the catalogue. Retry, or start an enquiry if the issue continues.</p>
+              <div class="button-row">
+                <button type="button" class="btn btn--primary" (click)="retry()">Retry</button>
+                <a class="btn btn--secondary" routerLink="/enquiry">Start an enquiry</a>
+              </div>
+            </div>
+          }
+          @default {
+            @if (results().items.length) {
+              <ul role="list" class="cards">
+                @for (family of results().items; track family.id) {
+                  <li><app-product-card [family]="family" /></li>
+                }
+              </ul>
+              @if (results().page < results().totalPages) {
+                @if (results().more === 'failed') {
+                  <p class="failed" role="alert">Could not load more. Try again.</p>
+                }
+                <button type="button" class="btn btn--secondary" [disabled]="results().more === 'loading'" (click)="loadMore()">
+                  {{ results().more === 'loading' ? 'Loading…' : 'Load more products' }}
+                </button>
+              }
+            } @else {
+              <div class="state" role="status">
+                <h2>No products match</h2>
+                <p class="muted">Try another search term or clear the selected category.</p>
+                <button type="button" class="btn btn--secondary" (click)="clear()">Clear filters</button>
+              </div>
+            }
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (sheetOpen()) {
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Filter products">
+    <div class="sheet-head">
+      <h2>Filter products</h2>
+      <button type="button" class="chip" (click)="closeSheet()">Close ✕</button>
+    </div>
+    <app-filter-panel [tree]="tree()" [capacities]="capacities()" [selected]="filters()"
+      (toggled)="toggle($event)" (cleared)="clear()" />
+    <button type="button" class="btn btn--primary" (click)="closeSheet()">
+      @if (results().status === 'ready') { Show {{ results().total }} product families } @else { Show results }
+    </button>
+  </div>
+}
+
+<app-enquiry-cta />

@@ -1,0 +1,47 @@
+:host { display: block; }
+
+article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  background: var(--bg-surface);
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  height: 236px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+// Product photographs have white backgrounds.
+.picture:has(img) { background: #fff; }
+img { width: 100%; height: 100%; object-fit: contain; }
+h2 { font-size: 24px; line-height: 32px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.actions a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.actions a:hover { text-decoration: underline; }
+
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border-brand);
+  border-radius: 22px;
+  background: var(--action-secondary);
+  color: var(--action-on-secondary);
+  font: 600 14px/20px var(--font-display);
+  cursor: pointer;
+}
+
+button:hover { background: var(--action-secondary-hover); }
+button:active { transform: scale(0.98); }

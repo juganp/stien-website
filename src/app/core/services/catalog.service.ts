@@ -18,9 +18,11 @@ export class CatalogService {
   families(query: FamilyQuery = {}): Observable<FamilyPage> {
     let params = new HttpParams();
     for (const [key, value] of Object.entries(query)) {
-      const text = typeof value === 'string' ? value.trim() : value;
-      if (text !== undefined && text !== '' && text !== false) {
-        params = params.set(key, String(text));
+      for (const item of Array.isArray(value) ? value : [value]) {
+        const text = typeof item === 'string' ? item.trim() : item;
+        if (text !== undefined && text !== '' && text !== false) {
+          params = params.append(key, String(text));
+        }
       }
     }
 

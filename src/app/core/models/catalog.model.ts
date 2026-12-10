@@ -43,9 +43,10 @@ export interface FamilyDetail {
 
 export interface FamilyQuery {
   search?: string;
-  sectionId?: string;
-  familyId?: string;
-  capacity?: string;
+  /** Several values widen the result within a group; the groups narrow each other. */
+  sectionId?: string[];
+  familyId?: string[];
+  capacity?: string[];
   featured?: boolean;
   page?: number;
   pageSize?: number;

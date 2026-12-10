@@ -1,0 +1,23 @@
+<article>
+  <a class="picture" [routerLink]="['/catalogue', family().id]" tabindex="-1" aria-hidden="true">
+    @if (family().imageUrl) {
+      <img [src]="family().imageUrl" alt="" loading="lazy">
+    } @else {
+      <span>Image coming soon</span>
+    }
+  </a>
+  <p class="eyebrow">{{ family().sectionName }}@if (family().application) { · {{ family().application }} }</p>
+  <h2>{{ family().name }}</h2>
+  <p class="muted">{{ family().sizeCount }} size {{ family().sizeCount === 1 ? 'variant' : 'variants' }}</p>
+  <div class="actions">
+    <a [routerLink]="['/catalogue', family().id]" [attr.aria-label]="'View details of ' + family().name">View details</a>
+    <button type="button" [disabled]="status() === 'adding'" (click)="add()">
+      @switch (status()) {
+        @case ('adding') { Adding… }
+        @case ('added') { Added ✓ }
+        @case ('failed') { Try again }
+        @default { Add to enquiry }
+      }
+    </button>
+  </div>
+</article>

@@ -7,6 +7,14 @@ export const routes: Routes = [
   },
   { path: 'products', redirectTo: 'catalogue' },
   {
+    path: 'catalogue',
+    loadComponent: () => import('./features/catalogue/catalogue.component').then(m => m.CatalogueComponent),
+  },
+  {
+    path: 'catalogue/:id',
+    loadComponent: () => import('./features/product/product.component').then(m => m.ProductComponent),
+  },
+  {
     path: '**',
     loadComponent: () => import('./shared/components/not-found/not-found.component').then(m => m.NotFoundComponent),
   },
