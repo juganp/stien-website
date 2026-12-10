@@ -19,6 +19,15 @@ export const routes: Routes = [
     loadComponent: () => import('./features/enquiry/enquiry.component').then(m => m.EnquiryComponent),
   },
   {
+    path: 'custom-glassware',
+    loadComponent: () =>
+      import('./features/custom-glassware/custom-glassware.component').then(m => m.CustomGlasswareComponent),
+  },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./features/privacy/privacy.component').then(m => m.PrivacyComponent),
+  },
+  {
     path: '**',
     loadComponent: () => import('./shared/components/not-found/not-found.component').then(m => m.NotFoundComponent),
   },

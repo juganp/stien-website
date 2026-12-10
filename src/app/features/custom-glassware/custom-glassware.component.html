@@ -1,0 +1,61 @@
+<section class="section">
+  <div class="wrap block">
+    <p class="eyebrow">Custom fabrication</p>
+    <h1>Custom Lab Glassware</h1>
+    <p class="intro">Need a change to standard lab glassware? Share what you want to adapt for your laboratory or research setup.</p>
+    <a class="btn btn--primary" routerLink="/enquiry" [queryParams]="{ type: 'Custom' }">Submit a custom requirement</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap block">
+    <div class="title">
+      <h2>Two custom jobs for Nova Carbons</h2>
+      <p class="muted">Examples of modifications to common laboratory glassware.</p>
+    </div>
+    <ul role="list" class="jobs">
+      @for (job of jobs; track job.title) {
+        <li>
+          <img [src]="job.image" [alt]="job.title + ': ' + job.description" [width]="job.width" [height]="job.height" loading="lazy">
+          <div>
+            <h3>{{ job.title }}</h3>
+            <p class="muted">{{ job.description }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap block">
+    <h2>What to send for a quote</h2>
+    <p class="muted measure">A drawing or photo is helpful. Submit your requirement, then email the file to
+      <a [href]="'mailto:' + company.supportEmail">{{ company.supportEmail }}</a> quoting your enquiry reference. Tell us
+      which piece you want to adapt and what needs to change.</p>
+    <p class="muted">Share key dimensions, intended use and quantity if known.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap block">
+    <h2>From request to dispatch</h2>
+    <ol role="list" class="stages">
+      @for (stage of stages; track stage.title; let index = $index) {
+        <li>
+          <p class="eyebrow">0{{ index + 1 }}</p>
+          <h3>{{ stage.title }}</h3>
+          <p class="muted">{{ stage.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap block">
+    <h2>Have a requirement in mind?</h2>
+    <p class="muted">Send the details so Stien can review the requirement and follow up by email.</p>
+    <a class="btn btn--primary" routerLink="/enquiry" [queryParams]="{ type: 'Custom' }">Submit a custom requirement</a>
+  </div>
+</section>
