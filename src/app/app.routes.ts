@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/product/product.component').then(m => m.ProductComponent),
   },
   {
+    path: 'enquiry',
+    loadComponent: () => import('./features/enquiry/enquiry.component').then(m => m.EnquiryComponent),
+  },
+  {
     path: '**',
     loadComponent: () => import('./shared/components/not-found/not-found.component').then(m => m.NotFoundComponent),
   },

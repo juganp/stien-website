@@ -1,0 +1,37 @@
+form h2 { margin-bottom: -4px; font: 600 14px/24px var(--font-display); text-transform: uppercase; }
+.types { display: flex; flex-wrap: wrap; gap: 8px; }
+.types button, .small { min-height: 44px; padding: 0 20px; border: 1px solid var(--border-default); border-radius: 22px; background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-display); cursor: pointer; }
+.types button[aria-pressed='true'] { border-color: var(--action-primary); background: var(--action-primary); color: var(--action-on-primary); }
+.small { display: inline-flex; align-items: center; align-self: flex-start; border-color: var(--border-brand); background: var(--action-secondary); color: var(--action-on-secondary); text-decoration: none; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+label, .label { font-size: 14px; font-weight: 600; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: 16px var(--font-body);
+}
+
+textarea { resize: vertical; }
+[aria-invalid='true'] { border: 2px solid var(--status-error); }
+.value { display: flex; align-items: center; min-height: 52px; font-weight: 600; }
+.error { color: var(--status-error); font-size: 14px; }
+.error:empty { display: none; }
+.status { font-size: 14px; }
+.status:not(.error) { color: var(--text-secondary); }
+.item { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--border-default); border-radius: 12px; }
+.item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.item-head p { font-size: 14px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+form .btn:disabled { opacity: 0.6; cursor: wait; }
+form { position: relative; }
+
+@media (min-width: 700px) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

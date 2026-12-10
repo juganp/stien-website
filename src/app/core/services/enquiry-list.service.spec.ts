@@ -44,6 +44,14 @@ describe('EnquiryListService', () => {
     expect(list.count()).toBe(0);
   });
 
+  it('keeps notes for an item across a reload', () => {
+    const list = create();
+    list.add(beaker);
+    list.setNotes('BK-250', 'Printed logo');
+
+    expect(create().items()[0].notes).toBe('Printed logo');
+  });
+
   it('survives a reload', () => {
     create().add(beaker, 2);
 

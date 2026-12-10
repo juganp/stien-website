@@ -24,13 +24,15 @@
       [attr.aria-expanded]="open() === 'search'" (click)="toggle('search')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4"/></svg>
     </button>
-    <a class="pill list-button" data-test="enquiry-list" routerLink="/enquiry">
+    <button type="button" class="pill list-button" data-test="enquiry-list" aria-haspopup="dialog"
+      [attr.aria-label]="'Enquiry list' + (list.count() ? ', ' + list.count() + ' items' : '')"
+      [attr.aria-expanded]="open() === 'list'" (click)="toggle('list')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
       <span class="list-label">Enquiry list</span>
       @if (list.count()) {
         <span class="count"><span class="dot">· </span>{{ list.count() }}</span>
       }
-    </a>
+    </button>
   </div>
 
   <button type="button" class="theme" role="switch" aria-label="Dark theme" [attr.aria-checked]="theme.isDark()"
@@ -42,6 +44,10 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
   </button>
 </header>
+
+@if (open() === 'list') {
+  <app-enquiry-drawer (closed)="close()" />
+}
 
 @if (open() === 'search') {
   <div class="panel" role="dialog" aria-label="Search products">

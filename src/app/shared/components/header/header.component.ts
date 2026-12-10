@@ -5,12 +5,13 @@ import { filter } from 'rxjs';
 import { NAV_LINKS } from '../../../core/content/company';
 import { EnquiryListService } from '../../../core/services/enquiry-list.service';
 import { ThemeService } from '../../../core/services/theme.service';
+import { EnquiryDrawerComponent } from '../enquiry-drawer/enquiry-drawer.component';
 import { SearchPanelComponent } from '../search-panel/search-panel.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, SearchPanelComponent],
+  imports: [RouterLink, RouterLinkActive, SearchPanelComponent, EnquiryDrawerComponent],
   templateUrl: './header.component.html',
   // Order matters: the bar's own rules override the shared pill and panel styles.
   styleUrls: ['./header-menu.component.scss', './header.component.scss'],
@@ -22,7 +23,7 @@ export class HeaderComponent {
   readonly links = NAV_LINKS;
 
   /** At most one panel is open below the header. */
-  readonly open = signal<'menu' | 'search' | null>(null);
+  readonly open = signal<'menu' | 'search' | 'list' | null>(null);
 
   constructor() {
     inject(Router)
@@ -30,7 +31,7 @@ export class HeaderComponent {
       .subscribe(() => this.close());
   }
 
-  toggle(panel: 'menu' | 'search'): void {
+  toggle(panel: 'menu' | 'search' | 'list'): void {
     this.open.update(current => (current === panel ? null : panel));
   }
 

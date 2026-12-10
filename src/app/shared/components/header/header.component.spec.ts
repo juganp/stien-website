@@ -68,6 +68,14 @@ describe('HeaderComponent', () => {
     expect(menu()).toBeNull();
   });
 
+  it('opens the enquiry list panel from the header button and closes it with Close', () => {
+    click('[data-test="enquiry-list"]');
+    expect(element.querySelector('app-enquiry-drawer dialog')!.textContent).toContain('Your list is empty');
+
+    click('[data-test="drawer-close"]');
+    expect(element.querySelector('app-enquiry-drawer')).toBeNull();
+  });
+
   it('shows the enquiry list count only when something is listed', () => {
     const button = () => element.querySelector('[data-test="enquiry-list"]')!.textContent!;
     expect(button()).not.toContain('·');

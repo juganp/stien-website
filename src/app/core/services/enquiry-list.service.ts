@@ -5,6 +5,7 @@ export interface EnquiryItem {
   name: string;
   size: string;
   quantity: number;
+  notes?: string;
 }
 
 const STORAGE_KEY = 'stien-enquiry-list';
@@ -27,6 +28,10 @@ export class EnquiryListService {
 
   setQuantity(code: string, quantity: number): void {
     this.change(items => items.map(i => (i.code === code ? { ...i, quantity: whole(quantity) } : i)));
+  }
+
+  setNotes(code: string, notes: string): void {
+    this.change(items => items.map(i => (i.code === code ? { ...i, notes } : i)));
   }
 
   remove(code: string): void {
@@ -66,6 +71,7 @@ function isItem(value: unknown): value is EnquiryItem {
     typeof item?.code === 'string' &&
     typeof item.name === 'string' &&
     typeof item.size === 'string' &&
-    typeof item.quantity === 'number'
+    typeof item.quantity === 'number' &&
+    (item.notes === undefined || typeof item.notes === 'string')
   );
 }

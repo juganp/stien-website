@@ -1,0 +1,161 @@
+<section class="section">
+  <div class="wrap columns">
+    <aside class="guidance">
+      <p class="eyebrow">Your enquiry</p>
+      <h2>What happens next</h2>
+      <p class="muted">You receive a reference number and an acknowledgement email. Our team then follows up by email.</p>
+      <ol>
+        <li>Review of your requirement</li>
+        <li>Clarification, when needed</li>
+        <li>Quotation by email</li>
+      </ol>
+      <p class="muted talk">
+        Prefer to talk? <a [href]="company.phoneLink">{{ company.phone }}</a><br>
+        <a [href]="'mailto:' + company.supportEmail">{{ company.supportEmail }}</a>
+      </p>
+    </aside>
+
+    @if (state(); as current) {
+      @if (current.status === 'sent') {
+        <div class="panel sent" role="status">
+          <p class="eyebrow">Enquiry received</p>
+          <h1>Thank you — your enquiry is in review.</h1>
+          <p class="lead">Reference {{ $any(current).reference }}. We sent an acknowledgement to {{ $any(current).email }}.
+            Keep this reference for follow-up.</p>
+          <div class="next">
+            <p class="eyebrow">What happens next</p>
+            <p>Product and requirement review<br>Specification clarification, when needed<br>Quotation and further coordination by email</p>
+          </div>
+          <a class="btn btn--secondary" routerLink="/catalogue">Return to catalogue</a>
+        </div>
+      } @else {
+        <form class="panel" novalidate [formGroup]="form" (ngSubmit)="submit()">
+          <h1>Tell us what you need</h1>
+          <p class="muted">Choose what your enquiry is about. Products are needed only for a product enquiry.</p>
+          <div class="types" role="group" aria-label="Enquiry type">
+            @for (option of types; track option.value) {
+              <button type="button" [attr.data-test]="'type-' + option.value" [attr.aria-pressed]="selected() === option"
+                (click)="selected.set(option)">{{ option.label }}</button>
+            }
+          </div>
+
+          <h2>Contact details</h2>
+          <div class="pair">
+            <div class="field">
+              <label for="name">Name *</label>
+              <input id="name" data-test="name" formControlName="name" autocomplete="name" maxlength="200"
+                placeholder="Your name" [attr.aria-invalid]="!!errors().name" aria-describedby="name-error">
+              <p class="error" id="name-error">{{ errors().name }}</p>
+            </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" data-test="email" type="email" formControlName="email" autocomplete="email" maxlength="200"
+                placeholder="name@example.com" [attr.aria-invalid]="!!errors().email" aria-describedby="email-error">
+              <p class="error" id="email-error">{{ errors().email }}</p>
+            </div>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="organisation">Organisation (optional)</label>
+              <input id="organisation" data-test="organisation" formControlName="organisation" autocomplete="organization"
+                maxlength="200" placeholder="Company or institution">
+            </div>
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" data-test="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="50"
+                placeholder="Include country code">
+            </div>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="city">City (optional)</label>
+              <input id="city" data-test="city" formControlName="city" autocomplete="address-level2" maxlength="100"
+                placeholder="City or town">
+            </div>
+            <div class="field">
+              <label for="country">Country (optional)</label>
+              <select id="country" data-test="country" formControlName="country" autocomplete="country-name">
+                @for (country of countries; track country) {
+                  <option [value]="country">{{ country }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          @if (selected().value === 'Products') {
+            <h2>Selected products *</h2>
+            @for (item of list.items(); track item.code) {
+              <fieldset class="item">
+                <legend class="visually-hidden">{{ item.name }} {{ item.code }}</legend>
+                <div class="item-head">
+                  <div>
+                    <strong>{{ item.name }}</strong>
+                    <p class="muted">Selected code · {{ item.code }}</p>
+                  </div>
+                  <button type="button" class="small" [attr.aria-label]="'Remove ' + item.code" (click)="list.remove(item.code)">Remove</button>
+                </div>
+                <div class="pair">
+                  <div class="field">
+                    <span class="label">Size / variant</span>
+                    <p class="value">{{ item.size }}</p>
+                  </div>
+                  <div class="field">
+                    <label [for]="'quantity-' + item.code">Quantity *</label>
+                    <input [id]="'quantity-' + item.code" [attr.data-test]="'quantity-' + item.code" type="number" min="1"
+                      step="1" inputmode="numeric" [value]="quantity(item)" [attr.aria-invalid]="badQuantity(item)"
+                      (input)="enterQuantity(item.code, $any($event.target).value)">
+                    <p class="error">{{ badQuantity(item) ? 'Enter a quantity of 1 or more.' : '' }}</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label [for]="'notes-' + item.code">Item notes (optional)</label>
+                  <textarea [id]="'notes-' + item.code" [attr.data-test]="'notes-' + item.code" rows="3" maxlength="1000"
+                    placeholder="Add dimensions, tolerances, packaging, or other item-specific needs"
+                    [value]="item.notes ?? ''" (input)="list.setNotes(item.code, $any($event.target).value)"></textarea>
+                </div>
+              </fieldset>
+            }
+            <a class="small" routerLink="/catalogue" data-test="browse">
+              {{ list.count() ? 'Add more from the catalogue' : 'Browse catalogue to add products' }}
+            </a>
+            <p class="error">{{ errors().products }}</p>
+          }
+
+          <div class="field">
+            <label for="message">{{ selected().messageLabel }}</label>
+            <textarea id="message" data-test="message" formControlName="message" rows="3" maxlength="2000"
+              placeholder="Add application context, delivery timing, certifications, or overall requirements"
+              [attr.aria-invalid]="!!errors().message" aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error">{{ errors().message }}</p>
+          </div>
+
+          <h2>Drawings or specifications</h2>
+          <p class="muted">Have a drawing? After submitting, email it to
+            <a [href]="'mailto:' + company.supportEmail">{{ company.supportEmail }}</a> and quote your enquiry reference.</p>
+
+          <div class="trap" aria-hidden="true">
+            <label>Website <input name="website" formControlName="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <p class="muted">By submitting, you agree that Stien may use these details to respond to this enquiry.</p>
+          <a routerLink="/privacy">Read the Privacy Notice</a>
+
+          <button type="submit" class="btn btn--primary" data-test="submit" [disabled]="current.status === 'sending'">
+            {{ current.status === 'sending' ? 'Submitting…' : current.status === 'failed' ? 'Retry submission' : 'Submit enquiry' }}
+          </button>
+          <p class="status" role="status" [class.error]="current.status === 'failed' || errors().count">
+            @if (current.status === 'sending') {
+              Submitting your enquiry. Keep this page open.
+            } @else if (current.status === 'failed') {
+              {{ $any(current).message }}
+            } @else if (errors().count) {
+              {{ errors().count === 1 ? 'Check the highlighted field' : 'Check the ' + errors().count + ' highlighted fields' }}, then submit again.
+            } @else {
+              We will email an acknowledgement and human-readable enquiry reference to the email provided.
+            }
+          </p>
+        </form>
+      }
+    }
+  </div>
+</section>
