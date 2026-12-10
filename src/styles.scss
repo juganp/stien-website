@@ -46,9 +46,19 @@ h3 { font-size: 22px; line-height: 1.35; }
 
 img { display: block; max-width: 100%; }
 a { color: var(--text-brand); }
+// A link inside a sentence cannot rely on colour alone to be seen.
+p a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
 ul[role='list'] { list-style: none; }
 
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+// The default half-strength placeholder is too faint on the light background.
+[data-theme='light'] ::placeholder { color: var(--text-secondary); opacity: 1; }
+
+// On a phone the product page's bottom bar must not cover the control being focused.
+@media (max-width: 699px) {
+  html:has(app-product .sticky) { scroll-padding-bottom: 96px; }
+}
 
 // ── Layout ───────────────────────────────────────────────────────────────────
 .section { padding: var(--section-space) var(--gutter); }

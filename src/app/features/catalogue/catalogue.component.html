@@ -78,7 +78,7 @@
 </section>
 
 @if (sheetOpen()) {
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Filter products">
+  <dialog #sheet class="sheet" aria-label="Filter products" (cancel)="closeSheet()">
     <div class="sheet-head">
       <h2>Filter products</h2>
       <button type="button" class="chip" (click)="closeSheet()">Close ✕</button>
@@ -88,7 +88,7 @@
     <button type="button" class="btn btn--primary" (click)="closeSheet()">
       @if (results().status === 'ready') { Show {{ results().total }} product families } @else { Show results }
     </button>
-  </div>
+  </dialog>
 }
 
 <app-catalogue-pdf-banner />

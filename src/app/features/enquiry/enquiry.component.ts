@@ -2,7 +2,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, Injector, afterNextRender, inject, input, linkedSignal, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { COMPANY } from '../../core/content/company';
@@ -61,8 +60,6 @@ export class EnquiryComponent {
   private readonly typedQuantities = signal<Record<string, string>>({});
 
   constructor() {
-    inject(Title).setTitle('Enquiry | Stien Glassware and Equipments');
-
     // The page is reused when it is opened again, so a sent enquiry must make way for a new one.
     inject(Router)
       .events.pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed())
@@ -117,6 +114,7 @@ export class EnquiryComponent {
         this.state.set({ status: 'sent', reference, email: request.customerEmail });
         if (request.enquiryType === 'Products') this.list.clear();
         window.scrollTo({ top: 0 });
+        this.showConfirmation();
       },
       error: (error: HttpErrorResponse) =>
         this.state.set({
@@ -127,6 +125,14 @@ export class EnquiryComponent {
               : 'We could not submit the enquiry. Your entries are preserved; check the highlighted field or your connection and retry.',
         }),
     });
+  }
+
+  /** The submit button is gone with the form, so keyboard and screen reader users need a new place. */
+  private showConfirmation(): void {
+    afterNextRender(
+      () => this.host.nativeElement.querySelector<HTMLElement>('.sent h1')?.focus({ preventScroll: true }),
+      { injector: this.injector },
+    );
   }
 
   /** The submit button is far below the fields; take the visitor to the first one at fault. */

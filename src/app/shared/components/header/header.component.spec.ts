@@ -85,4 +85,39 @@ describe('HeaderComponent', () => {
 
     expect(button()).toContain('· 1');
   });
+
+  const settle = async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+  const escape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  const focused = () => document.activeElement?.getAttribute('data-test') ?? document.activeElement?.getAttribute('aria-label');
+
+  it('moves focus into the menu, and back to its button on Escape', async () => {
+    click('[data-test="menu-open"]');
+    await settle();
+    expect(focused()).toBe('menu-close');
+
+    escape();
+    await settle();
+    expect(focused()).toBe('menu-open');
+  });
+
+  it('returns focus to the search button when search closes', async () => {
+    click('[aria-label="Search products"]');
+    await settle();
+    escape();
+    await settle();
+
+    expect(focused()).toBe('Search products');
+  });
+
+  it('returns focus to the enquiry list button when the panel closes', async () => {
+    click('[data-test="enquiry-list"]');
+    await settle();
+    click('[data-test="drawer-close"]');
+    await settle();
+
+    expect(focused()).toBe('enquiry-list');
+  });
 });

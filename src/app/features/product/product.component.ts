@@ -1,11 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, computed, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { FamilyDetail } from '../../core/models/catalog.model';
 import { sizeOf } from '../../core/models/size';
+import { PageMeta, SITE_NAME } from '../../core/page-meta';
 import { CatalogService } from '../../core/services/catalog.service';
 import { EnquiryListService } from '../../core/services/enquiry-list.service';
 import { EnquiryCtaComponent } from '../../shared/components/enquiry-cta/enquiry-cta.component';
@@ -25,7 +25,7 @@ type State = { status: 'loading' | 'missing' | 'error' } | { status: 'ready'; fa
 export class ProductComponent {
   private readonly catalog = inject(CatalogService);
   private readonly list = inject(EnquiryListService);
-  private readonly title = inject(Title);
+  private readonly page = inject(PageMeta);
 
   /** The family id from the address. */
   readonly id = input.required<string>();
@@ -91,7 +91,9 @@ export class ProductComponent {
   private show(state: State): void {
     this.state.set(state);
     if (state.status === 'ready') {
-      this.title.setTitle(`${state.family.name} | Stien Glassware and Equipments`);
+      this.page.show(`${state.family.name} | ${SITE_NAME}`, state.family.description);
+    } else if (state.status === 'missing') {
+      this.page.show(`Product not found | ${SITE_NAME}`, null, false);
     }
   }
 }

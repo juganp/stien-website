@@ -141,6 +141,8 @@ describe('EnquiryComponent', () => {
     expect(text()).toContain('Reference ENQ-2026-0007');
     expect(text()).toContain('asha@example.com');
     expect(list.count()).toBe(0);
+    // The submit button is gone, so focus moves to what replaced it.
+    expect(document.activeElement?.textContent?.trim()).toBe('Thank you — your enquiry is in review.');
   });
 
   it('needs a message for a custom or general enquiry, sends no items and keeps the list', async () => {

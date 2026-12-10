@@ -20,6 +20,7 @@
 .descriptor, .links, .search-button, .list-label, .dot { display: none; }
 
 .catalogue-link, .links a {
+  padding-block: 10px;
   color: var(--text-primary);
   font: 600 14px/20px var(--font-display);
   text-decoration: none;

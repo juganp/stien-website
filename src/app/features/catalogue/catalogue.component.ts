@@ -1,6 +1,17 @@
-import { Component, DestroyRef, HostListener, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  Injector,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { Subject, Subscription, catchError, combineLatest, debounceTime, map, of, startWith, switchMap } from 'rxjs';
 import { FamilyCard, FamilyQuery } from '../../core/models/catalog.model';
@@ -71,6 +82,9 @@ export class CatalogueComponent {
   private readonly offered = signal<string[]>([]);
   /** The phone and tablet filter sheet. */
   readonly sheetOpen = signal(false);
+  private readonly sheet = viewChild<ElementRef<HTMLDialogElement>>('sheet');
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  private readonly injector = inject(Injector);
 
   /** A ticked capacity stays listed even if the current results no longer offer it. */
   readonly capacities = computed(() => [...new Set([...this.offered(), ...this.filters().capacity])]);
@@ -88,7 +102,9 @@ export class CatalogueComponent {
   });
 
   constructor() {
-    inject(Title).setTitle('Catalogue | Stien Glassware and Equipments');
+    // A modal dialog keeps keyboard focus inside the sheet.
+    effect(() => this.sheet()?.nativeElement.showModal());
+
 
     combineLatest([toObservable(this.filters), toObservable(this.retries)])
       .pipe(
@@ -159,7 +175,12 @@ export class CatalogueComponent {
 
   @HostListener('document:keydown.escape')
   closeSheet(): void {
+    if (!this.sheetOpen()) return;
+
     this.sheetOpen.set(false);
+    afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>('.filters-button')?.focus(), {
+      injector: this.injector,
+    });
   }
 
   private show(filters: Filters, replaceUrl = false): void {

@@ -46,14 +46,14 @@
 </header>
 
 @if (open() === 'list') {
-  <app-enquiry-drawer (closed)="close()" />
+  <app-enquiry-drawer (closed)="dismiss()" />
 }
 
 @if (open() === 'search') {
   <div class="panel" role="dialog" aria-label="Search products">
     <div class="panel-head">
       <h2>Search products</h2>
-      <button type="button" class="pill" (click)="close()">Close</button>
+      <button type="button" class="pill" (click)="dismiss()">Close</button>
     </div>
     <app-search-panel (chosen)="close()" />
   </div>
@@ -63,7 +63,7 @@
   <div class="panel" id="site-menu" role="dialog" aria-label="Menu">
     <div class="panel-head">
       <h2>Menu</h2>
-      <button type="button" class="pill" data-test="menu-close" (click)="close()">Close</button>
+      <button type="button" class="pill" data-test="menu-close" (click)="dismiss()">Close</button>
     </div>
     <app-search-panel (chosen)="close()" />
     <nav class="menu-links" aria-label="Menu">

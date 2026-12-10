@@ -1,8 +1,15 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig } from '@angular/router';
+import {
+  TitleStrategy,
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withRouterConfig,
+} from '@angular/router';
 
 import { routes } from './app.routes';
+import { PageMetaStrategy } from './core/page-meta';
 import { restoreScrolling } from './core/scrolling';
 
 export const appConfig: ApplicationConfig = {
@@ -18,5 +25,6 @@ export const appConfig: ApplicationConfig = {
     ),
     provideAppInitializer(restoreScrolling),
     provideHttpClient(),
+    { provide: TitleStrategy, useClass: PageMetaStrategy },
   ],
 };

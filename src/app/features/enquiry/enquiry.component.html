@@ -18,8 +18,8 @@
     @if (state(); as current) {
       @if (current.status === 'sent') {
         <div class="panel sent" role="status">
-          <p class="eyebrow">Enquiry received</p>
-          <h1>Thank you — your enquiry is in review.</h1>
+          <p class="eyebrow success">Enquiry received</p>
+          <h1 tabindex="-1">Thank you — your enquiry is in review.</h1>
           <p class="lead">Reference {{ $any(current).reference }}. We sent an acknowledgement to {{ $any(current).email }}.
             Keep this reference for follow-up.</p>
           <div class="next">

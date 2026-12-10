@@ -28,6 +28,7 @@ textarea { resize: vertical; }
 .item { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--border-default); border-radius: 12px; }
 .item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .item-head p { font-size: 14px; }
+form > a:not(.small) { align-self: flex-start; font-weight: 600; text-decoration: underline; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 form .btn:disabled { opacity: 0.6; cursor: wait; }
 form { position: relative; }

@@ -198,4 +198,21 @@ describe('CatalogueComponent', () => {
     expect(router().url).toBe('/catalogue/f1#sizes');
     expect(TestBed.inject(EnquiryListService).count()).toBe(0);
   });
+
+  it('keeps focus inside the filter sheet and returns it to the Filters button', async () => {
+    await open();
+    await answer(families(), result([card('f1', 'Beaker')]));
+    const opener = element().querySelector<HTMLButtonElement>('.filters-button')!;
+
+    opener.focus();
+    opener.click();
+    await settle();
+    const sheet = element().querySelector('.sheet')!;
+    expect(sheet.matches(':modal')).toBeTrue();
+    expect(sheet.contains(document.activeElement)).toBeTrue();
+
+    await click('Close');
+    expect(element().querySelector('.sheet')).toBeNull();
+    expect(document.activeElement).toBe(opener);
+  });
 });

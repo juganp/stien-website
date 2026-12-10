@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COMPANY } from '../../core/content/company';
 import { PRIVACY_INTRODUCTION, PRIVACY_SECTIONS } from '../../core/content/privacy';
@@ -41,8 +40,4 @@ export class PrivacyComponent {
   readonly company = COMPANY;
   readonly introduction = PRIVACY_INTRODUCTION;
   readonly sections = PRIVACY_SECTIONS;
-
-  constructor() {
-    inject(Title).setTitle('Privacy notice | Stien Glassware and Equipments');
-  }
 }
