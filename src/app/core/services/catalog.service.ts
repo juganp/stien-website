@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { CatalogSection, FamilyDetail, FamilyPage, FamilyQuery } from '../models/catalog.model';
+import { CataloguePdf, CatalogSection, FamilyDetail, FamilyPage, FamilyQuery } from '../models/catalog.model';
 
 /** Reads the public catalogue from VilaiFlow. */
 @Injectable({ providedIn: 'root' })
@@ -10,6 +10,14 @@ export class CatalogService {
   private readonly http = inject(HttpClient);
   private readonly host = environment.vilaiflowApiUrl;
   private readonly base = `${this.host}/api/public/catalog`;
+
+  /** The file itself. A plain link: the service sends it as an attachment. */
+  readonly pdfUrl = `${this.base}/pdf`;
+
+  /** Null when no catalogue is published (the API answers 204). */
+  pdf(): Observable<CataloguePdf | null> {
+    return this.http.get<CataloguePdf | null>(`${this.pdfUrl}/info`);
+  }
 
   tree(): Observable<CatalogSection[]> {
     return this.http.get<CatalogSection[]>(`${this.base}/tree`);

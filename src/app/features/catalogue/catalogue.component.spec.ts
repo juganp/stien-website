@@ -49,6 +49,7 @@ describe('CatalogueComponent', () => {
     harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(url);
     http.expectOne(r => r.url.endsWith('/tree')).flush(TREE);
+    http.expectOne(r => r.url.endsWith('/pdf/info')).flush(null, { status: 204, statusText: 'No Content' });
     harness.detectChanges();
   };
 

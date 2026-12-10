@@ -51,3 +51,11 @@ export interface FamilyQuery {
   page?: number;
   pageSize?: number;
 }
+
+/** The published catalogue download. */
+export interface CataloguePdf {
+  editionText: string;
+  publishedAt: string;
+  sizeBytes: number;
+  fileName: string;
+}
