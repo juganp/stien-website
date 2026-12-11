@@ -1,0 +1,38 @@
+<dialog #dialog aria-labelledby="enquiry-list-title" (click)="onClick($event)" (cancel)="closed.emit()">
+  <div class="panel">
+    <div class="head">
+      <h2 id="enquiry-list-title">Enquiry list</h2>
+      <button type="button" class="link" data-test="drawer-close" (click)="closed.emit()">Close ✕</button>
+    </div>
+
+    @if (list.count()) {
+      <ul role="list">
+        @for (item of list.items(); track item.code) {
+          <li>
+            <strong>{{ item.name }}</strong>
+            <span class="muted">{{ item.code }} · {{ item.size }}</span>
+            <div class="row">
+              <div class="stepper">
+                <button type="button" [attr.aria-label]="'One fewer ' + item.code"
+                  (click)="list.setQuantity(item.code, item.quantity - 1)">−</button>
+                <input type="number" min="1" step="1" inputmode="numeric" [attr.aria-label]="'Quantity of ' + item.code"
+                  [value]="item.quantity" (change)="list.setQuantity(item.code, $any($event.target).valueAsNumber)">
+                <button type="button" [attr.aria-label]="'One more ' + item.code"
+                  (click)="list.setQuantity(item.code, item.quantity + 1)">+</button>
+              </div>
+              <button type="button" class="link" [attr.aria-label]="'Remove ' + item.code" (click)="list.remove(item.code)">
+                Remove
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+      <a class="btn btn--primary" routerLink="/enquiry" (click)="closed.emit()">Continue to enquiry</a>
+      <p class="muted note">Your list is saved in this browser until you send it.</p>
+    } @else {
+      <p><strong>Your list is empty</strong></p>
+      <p class="muted">Add sizes from any product page, or send a custom or general enquiry.</p>
+      <a class="btn btn--primary" routerLink="/catalogue" (click)="closed.emit()">Browse catalogue</a>
+    }
+  </div>
+</dialog>

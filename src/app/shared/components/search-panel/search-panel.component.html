@@ -1,0 +1,33 @@
+<label class="visually-hidden" for="product-search">Search products by name or code</label>
+<input id="product-search" type="search" autocomplete="off" placeholder="Search products by name or code"
+  (input)="search($any($event.target).value)">
+
+<div aria-live="polite">
+  @switch (state().kind) {
+    @case ('loading') {
+      <p class="note">Searching…</p>
+    }
+    @case ('error') {
+      <p class="note">Search is unavailable. Try again, or start an enquiry.</p>
+    }
+    @case ('results') {
+      @if ($any(state()).items.length) {
+        <ul role="list">
+          @for (family of $any(state()).items; track family.id) {
+            <li>
+              <a [routerLink]="['/catalogue', family.id]" (click)="chosen.emit()">
+                <strong>{{ family.name }}</strong>
+                <span>{{ family.sectionName }} · {{ family.sizeCount }} {{ family.sizeCount === 1 ? 'size' : 'sizes' }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+        <a class="all" routerLink="/catalogue" [queryParams]="{ search: term() }" (click)="chosen.emit()">
+          See all results in the catalogue
+        </a>
+      } @else {
+        <p class="note">No products match. Try another name or code.</p>
+      }
+    }
+  }
+</div>

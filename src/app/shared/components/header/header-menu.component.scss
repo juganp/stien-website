@@ -1,0 +1,50 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 22px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: 600 14px/20px var(--font-display);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pill.icon { padding: 0; }
+.menu-button { background: var(--action-secondary); border-color: var(--border-brand); color: var(--action-on-secondary); }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 560px);
+  max-height: calc(100vh - 104px);
+  margin: 12px auto 0;
+  padding: 24px 20px;
+  overflow-y: auto;
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+  background: var(--bg-surface);
+  box-shadow: 0 16px 40px var(--shadow);
+}
+
+.panel-head { display: flex; align-items: center; justify-content: space-between; }
+.menu-links { display: flex; flex-direction: column; gap: 8px; }
+
+.menu-links a {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.theme-note { color: var(--text-secondary); font-size: 14px; }

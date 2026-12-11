@@ -1,15 +1,30 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
+import { ApplicationConfig, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
+import {
+  TitleStrategy,
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withRouterConfig,
+} from '@angular/router';
 
 import { routes } from './app.routes';
+import { PageMetaStrategy } from './core/page-meta';
+import { restoreScrolling } from './core/scrolling';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes, withViewTransitions(), withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      // Both off: core/scrolling.ts decides, so that filtering does not jump to the top.
+      withInMemoryScrolling({ scrollPositionRestoration: 'disabled', anchorScrolling: 'disabled' }),
+      // So choosing the same section link twice scrolls to it again.
+      withRouterConfig({ onSameUrlNavigation: 'reload' }),
+    ),
+    provideAppInitializer(restoreScrolling),
     provideHttpClient(),
-    provideAnimations()
-  ]
+    { provide: TitleStrategy, useClass: PageMetaStrategy },
+  ],
 };
