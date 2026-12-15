@@ -1,0 +1,33 @@
+<h2>All sizes</h2>
+<p class="muted">Enter a quantity and add each size you need to your enquiry list.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Cat. no.</th>
+      <th scope="col">{{ primaryLabel() }}</th>
+      <th scope="col">Specifications</th>
+      <th scope="col">Quantity</th>
+      <th scope="col"><span class="visually-hidden">Add to enquiry</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.code) {
+      <tr>
+        <th scope="row" class="code">{{ row.code }}</th>
+        <td class="size">{{ row.size }}</td>
+        <td class="others">{{ row.others || '—' }}</td>
+        <td class="quantity">
+          <input type="number" min="1" step="1" inputmode="numeric" placeholder="Qty"
+            [attr.aria-label]="'Quantity of ' + row.code" (input)="enter(row.code, $any($event.target).value)">
+        </td>
+        <td class="add">
+          <button type="button" [attr.aria-label]="(listed().has(row.code) ? 'Added: ' : 'Add ') + row.code"
+            (click)="add(row.code, row.size)">
+            {{ listed().has(row.code) ? 'Added ✓' : 'Add' }}
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,80 @@
+<header class="bar">
+  <a class="brand" routerLink="/" aria-label="Stien Glassware and Equipments, home">
+    <img class="logo" [src]="theme.isDark() ? 'assets/stien-logo-white.png' : 'assets/stien-logo-color.png'"
+      alt="Stien" width="92" height="47">
+    <span class="descriptor">
+      <strong>Glassware &amp; equipments</strong>
+      <span>Since 2000</span>
+    </span>
+  </a>
+
+  <nav class="links" aria-label="Main">
+    @for (link of links; track link.label) {
+      <a [routerLink]="link.path" [fragment]="link.fragment"
+        [routerLinkActive]="link.fragment ? '' : 'active'">{{ link.label }}</a>
+    }
+  </nav>
+
+  <a class="catalogue-link" routerLink="/catalogue" routerLinkActive="active">Catalogue</a>
+  <button type="button" class="pill menu-button" data-test="menu-open" [attr.aria-expanded]="open() === 'menu'"
+    (click)="toggle('menu')">Menu</button>
+
+  <div class="actions">
+    <button type="button" class="pill icon search-button" aria-label="Search products"
+      [attr.aria-expanded]="open() === 'search'" (click)="toggle('search')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4"/></svg>
+    </button>
+    <button type="button" class="pill list-button" data-test="enquiry-list" aria-haspopup="dialog"
+      [attr.aria-label]="'Enquiry list' + (list.count() ? ', ' + list.count() + ' items' : '')"
+      [attr.aria-expanded]="open() === 'list'" (click)="toggle('list')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      <span class="list-label">Enquiry list</span>
+      @if (list.count()) {
+        <span class="count"><span class="dot">· </span>{{ list.count() }}</span>
+      }
+    </button>
+  </div>
+
+  <button type="button" class="theme" role="switch" aria-label="Dark theme" [attr.aria-checked]="theme.isDark()"
+    (click)="theme.toggle()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2m0 16v2M4 12H2m20 0h-2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+    </svg>
+    <span class="track"><span class="knob"></span></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+  </button>
+</header>
+
+@if (open() === 'list') {
+  <app-enquiry-drawer (closed)="dismiss()" />
+}
+
+@if (open() === 'search') {
+  <div class="panel" role="dialog" aria-label="Search products">
+    <div class="panel-head">
+      <h2>Search products</h2>
+      <button type="button" class="pill" (click)="dismiss()">Close</button>
+    </div>
+    <app-search-panel (chosen)="close()" />
+  </div>
+}
+
+@if (open() === 'menu') {
+  <div class="panel" id="site-menu" role="dialog" aria-label="Menu">
+    <div class="panel-head">
+      <h2>Menu</h2>
+      <button type="button" class="pill" data-test="menu-close" (click)="dismiss()">Close</button>
+    </div>
+    <app-search-panel (chosen)="close()" />
+    <nav class="menu-links" aria-label="Menu">
+      <a routerLink="/catalogue">Catalogue <span aria-hidden="true">›</span></a>
+      @for (link of links; track link.label) {
+        @if (link.label !== 'Catalogue') {
+          <a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }} <span aria-hidden="true">›</span></a>
+        }
+      }
+    </nav>
+    <p class="theme-note">Light theme is the default. Your manual choice is remembered.</p>
+    <a class="btn btn--primary" routerLink="/enquiry">Start an enquiry</a>
+  </div>
+}

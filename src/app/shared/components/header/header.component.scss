@@ -1,0 +1,85 @@
+:host { position: sticky; top: 0; z-index: 20; display: block; padding: 12px 20px 0; }
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1352px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 4px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  background: var(--header-fill);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+.logo { width: 92px; height: auto; flex: none; }
+.descriptor, .links, .search-button, .list-label, .dot { display: none; }
+
+.catalogue-link, .links a {
+  padding-block: 10px;
+  color: var(--text-primary);
+  font: 600 14px/20px var(--font-display);
+  text-decoration: none;
+}
+
+.catalogue-link { display: none; }
+.links a:hover, .links a.active, .catalogue-link.active { color: var(--text-brand); text-decoration: underline; text-underline-offset: 6px; }
+
+.actions { display: flex; gap: 8px; }
+
+.list-button {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--action-on-primary);
+}
+
+svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 44px;
+  padding: 0 5px;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text-brand);
+  cursor: pointer;
+}
+
+.track { position: relative; width: 36px; height: 20px; border-radius: 999px; background: var(--action-primary); }
+.knob { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--action-on-primary); transition: transform 160ms ease-out; }
+.theme[aria-checked='true'] .knob { transform: translateX(16px); }
+
+@media (min-width: 700px) {
+  :host { padding: 12px 24px 0; }
+  .search-button { display: inline-flex; }
+  .catalogue-link { display: inline; }
+}
+
+@media (min-width: 1200px) {
+  :host { padding: 14px 44px 0; }
+  .bar { min-height: 76px; padding: 8px 24px; gap: 20px; }
+  .links { display: flex; gap: 24px; }
+  .catalogue-link, .menu-button { display: none; }
+  .list-label, .dot { display: inline; }
+}
+
+@media (min-width: 1300px) {
+  .descriptor {
+    display: flex;
+    flex-direction: column;
+    padding-left: 16px;
+    border-left: 1px solid var(--border-soft);
+    color: var(--text-primary);
+    font: 12px/18px var(--font-display);
+    text-transform: uppercase;
+
+    span { color: var(--text-secondary); text-transform: none; }
+  }
+}

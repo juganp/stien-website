@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Our presence</p>
+      <h2>From Tirunelveli to laboratories across South India.</h2>
+      <p class="lead">Explore selected locations supplied in Tamil Nadu and Kerala.</p>
+    </header>
+
+    <div class="geography">
+      <figure>
+        <figcaption>
+          <p class="eyebrow">Published footprint</p>
+          <h3>South India service footprint</h3>
+          <p class="muted">Selected locations in Tamil Nadu and Kerala.</p>
+          <p class="muted note">South India locator · not to scale</p>
+        </figcaption>
+        <img src="assets/images/south-india-map.webp" alt="Map of South India with Kerala and Tamil Nadu highlighted"
+          width="1448" height="1086" loading="lazy">
+      </figure>
+      <div class="regions">
+        @for (area of regions; track area.region) {
+          <div class="card">
+            <div>
+              <p class="eyebrow">{{ area.label }}</p>
+              <h3>{{ area.region }}</h3>
+            </div>
+            <p class="muted">{{ area.places }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <p class="eyebrow">Selected organisations supplied</p>
+    <ul role="list" class="organisations" [class.all]="showAll()">
+      @for (organisation of organisations; track organisation) {
+        <li>{{ organisation }}</li>
+      }
+    </ul>
+    <button type="button" class="btn btn--secondary" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
+      {{ showAll() ? 'Show fewer' : 'View all organisations (' + organisations.length + ')' }}
+    </button>
+  </div>
+</section>

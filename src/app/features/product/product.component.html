@@ -1,0 +1,115 @@
+@if (family(); as family) {
+  <section class="section">
+    <div class="wrap">
+      <div class="detail">
+        <div class="media">
+          @if (selected()?.imageUrl; as url) {
+            <button type="button" class="main" aria-label="Enlarge picture" (click)="openZoom()">
+              <img [src]="url" [alt]="family.name + ', ' + selectedSize()">
+            </button>
+          } @else {
+            <div class="main empty">Image coming soon</div>
+          }
+          @if (pictures().length > 1) {
+            <div class="thumbnails">
+              @for (picture of pictures(); track picture.url) {
+                <button type="button" [attr.aria-pressed]="selected()?.imageUrl === picture.url"
+                  [attr.aria-label]="'Show picture of ' + picture.code" (click)="selectedCode.set(picture.code)">
+                  <img [src]="picture.url" alt="">
+                </button>
+              }
+            </div>
+          }
+          @if (selected()?.imageUrl) {
+            <p class="muted hint">Select the image to zoom</p>
+          }
+        </div>
+
+        <div class="information">
+          <nav class="eyebrow" aria-label="Breadcrumb">
+            <a routerLink="/catalogue">Catalogue</a> /
+            <a routerLink="/catalogue" [queryParams]="{ section: family.section.id }">{{ family.section.name }}</a>
+            <!-- A top-level category holding products is its own family: do not name it twice. -->
+            @if (family.id !== family.section.id) {
+              / <span aria-current="page">{{ family.name }}</span>
+            }
+          </nav>
+          <h1>{{ family.name }}</h1>
+          <p class="muted code" aria-live="polite">Selected variant code · {{ selectedCode() }}</p>
+          <ul role="list" class="tags">
+            <li>{{ family.section.name }}</li>
+            @if (family.application) {
+              <li>{{ family.application }}</li>
+            }
+          </ul>
+
+          <fieldset>
+            <legend>Choose a size / variant</legend>
+            <p class="muted">Selecting a variant updates the product code and specifications.</p>
+            <div class="sizes">
+              @for (size of sizes(); track size.code) {
+                <button type="button" [attr.data-test]="'size-' + size.code" [attr.aria-pressed]="size.code === selectedCode()"
+                  (click)="selectedCode.set(size.code)">{{ size.label }}</button>
+              }
+            </div>
+          </fieldset>
+
+          @if (family.description || family.application) {
+            <div>
+              @if (family.description) {
+                <details open>
+                  <summary>Description</summary>
+                  <p class="muted">{{ family.description }}</p>
+                </details>
+              }
+              @if (family.application) {
+                <details>
+                  <summary>Application</summary>
+                  <p class="muted">{{ family.application }}</p>
+                </details>
+              }
+            </div>
+          }
+
+          <div class="button-row">
+            <button type="button" class="btn btn--primary" data-test="add-selected" (click)="add()">
+              {{ isListed() ? 'Added ✓' : 'Add to enquiry list' }}
+            </button>
+            <a class="btn btn--secondary" routerLink="/catalogue">Back to catalogue</a>
+          </div>
+          <p class="muted note">Added items stay in your enquiry list until you send it.</p>
+        </div>
+      </div>
+
+      <app-size-table id="sizes" [familyName]="family.name" [products]="family.products" />
+    </div>
+  </section>
+
+  <app-enquiry-cta />
+
+  <div class="sticky">
+    <button type="button" class="btn btn--primary" data-test="sticky-add" (click)="add()">
+      {{ isListed() ? 'Added ' + selectedSize() + ' ✓' : 'Add ' + selectedSize() + ' to enquiry list' }}
+    </button>
+  </div>
+
+  <dialog #zoom aria-label="Enlarged picture" (click)="zoom.close()">
+    <img [src]="selected()?.imageUrl" [alt]="family.name">
+    <button type="button" class="btn btn--secondary">Close</button>
+  </dialog>
+} @else if (state().status === 'missing') {
+  <app-not-found [product]="true" />
+} @else if (state().status === 'loading') {
+  <section class="section"><p class="status" role="status">Loading product…</p></section>
+} @else if (state().status === 'error') {
+  <section class="section">
+    <div class="status" role="alert">
+      <h1>Catalogue unavailable</h1>
+      <p class="muted">We could not load this product. Retry, or start an enquiry if the issue continues.</p>
+      <div class="button-row">
+        <button type="button" class="btn btn--primary" data-test="retry" (click)="retry()">Retry</button>
+        <a class="btn btn--secondary" routerLink="/enquiry">Start an enquiry</a>
+      </div>
+    </div>
+  </section>
+}

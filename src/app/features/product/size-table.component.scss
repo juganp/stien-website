@@ -1,0 +1,45 @@
+:host { display: block; }
+h2 { font-size: 28px; line-height: 36px; }
+p { margin: 4px 0 16px; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; text-align: left; }
+thead th { background: var(--bg-subtle); color: var(--text-brand); font: 600 12px/16px var(--font-display); letter-spacing: 0.07em; text-transform: uppercase; }
+.code { font-size: 16px; font-weight: 600; }
+
+input {
+  width: 88px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: 14px var(--font-body);
+}
+
+button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--border-brand);
+  border-radius: 22px;
+  background: var(--action-secondary);
+  color: var(--action-on-secondary);
+  font: 600 14px var(--font-display);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:hover { background: var(--action-secondary-hover); }
+button:active { transform: scale(0.98); }
+
+// A phone shows each size as its own block, from the same markup.
+@media (max-width: 699px) {
+  table, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; margin-bottom: 12px; padding: 16px; border: 1px solid var(--border-soft); border-radius: 12px; }
+  th, td { padding: 0; border: 0; }
+  .size { color: var(--text-brand); font-size: 16px; font-weight: 600; text-align: right; }
+  .others { grid-column: 1 / -1; color: var(--text-secondary); }
+  .quantity { grid-column: 1; }
+  .add { grid-column: 2; text-align: right; }
+}

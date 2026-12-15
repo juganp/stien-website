@@ -1,31 +1,36 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
+const STORAGE_KEY = 'stien-theme';
+
+/** Light unless the visitor has chosen dark. The choice is remembered. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private readonly STORAGE_KEY = 'stien-theme';
-  private _dark$ = new BehaviorSubject<boolean>(false);
-  readonly isDark$ = this._dark$.asObservable();
+  private readonly dark = signal(read() === 'dark');
+  readonly isDark = this.dark.asReadonly();
 
   constructor() {
-    const saved = localStorage.getItem(this.STORAGE_KEY);
-    const isDark = saved !== 'light';
-    this._dark$.next(isDark);
-    this.applyTheme(isDark);
+    this.apply();
   }
 
   toggle(): void {
-    const next = !this._dark$.value;
-    this._dark$.next(next);
-    this.applyTheme(next);
-    localStorage.setItem(this.STORAGE_KEY, next ? 'dark' : 'light');
+    this.dark.update(value => !value);
+    this.apply();
+    try {
+      localStorage.setItem(STORAGE_KEY, this.dark() ? 'dark' : 'light');
+    } catch {
+      // Storage can be blocked; the choice then lasts for this visit only.
+    }
   }
 
-  get isDark(): boolean {
-    return this._dark$.value;
+  private apply(): void {
+    document.documentElement.setAttribute('data-theme', this.dark() ? 'dark' : 'light');
   }
+}
 
-  private applyTheme(dark: boolean): void {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+function read(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
   }
 }
