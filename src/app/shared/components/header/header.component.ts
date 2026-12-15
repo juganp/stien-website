@@ -71,9 +71,15 @@ export class HeaderComponent {
     if (!event.composedPath().includes(this.host.nativeElement)) this.close();
   }
 
+  /** Focus goes to `selector`, or to the logo when that button is no longer there. */
   private focusAfterRender(selector: string): void {
-    afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus(), {
-      injector: this.injector,
-    });
+    afterNextRender(
+      () =>
+        (
+          this.host.nativeElement.querySelector<HTMLElement>(selector) ??
+          this.host.nativeElement.querySelector<HTMLElement>('.brand')
+        )?.focus(),
+      { injector: this.injector },
+    );
   }
 }
