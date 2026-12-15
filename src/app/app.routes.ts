@@ -38,7 +38,7 @@ export const routes: Routes = [
   {
     path: 'privacy',
     title: `Privacy notice | ${SITE_NAME}`,
-    data: { description: 'How we handle enquiry information.' },
+    data: { description: 'How Stien Glassware and Equipments handles personal information on this website and in its dealings with customers.' },
     loadComponent: () => import('./features/privacy/privacy.component').then(m => m.PrivacyComponent),
   },
   {
