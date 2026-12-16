@@ -14,6 +14,12 @@ describe('HeaderComponent', () => {
   let element: HTMLElement;
 
   const menu = () => element.querySelector('#site-menu');
+  const list = () => TestBed.inject(EnquiryListService);
+  const addBeaker = () => {
+    list().add({ code: 'BK', name: 'Beaker', size: '250 ml' });
+    fixture.detectChanges();
+  };
+  const listButton = () => element.querySelector('[data-test="enquiry-list"]');
   const click = (selector: string) => {
     element.querySelector<HTMLElement>(selector)!.click();
     fixture.detectChanges();
@@ -68,22 +74,44 @@ describe('HeaderComponent', () => {
     expect(menu()).toBeNull();
   });
 
+  it('has no enquiry list button until something is added', () => {
+    expect(listButton()).toBeNull();
+
+    addBeaker();
+
+    expect(listButton()!.textContent).toContain('· 1');
+  });
+
+  it('takes the button away again when the list is emptied', () => {
+    addBeaker();
+    expect(listButton()).not.toBeNull();
+
+    list().remove('BK');
+    fixture.detectChanges();
+
+    expect(listButton()).toBeNull();
+  });
+
   it('opens the enquiry list panel from the header button and closes it with Close', () => {
+    addBeaker();
     click('[data-test="enquiry-list"]');
-    expect(element.querySelector('app-enquiry-drawer dialog')!.textContent).toContain('Your list is empty');
+    expect(element.querySelector('app-enquiry-drawer dialog')!.textContent).toContain('Beaker');
 
     click('[data-test="drawer-close"]');
     expect(element.querySelector('app-enquiry-drawer')).toBeNull();
   });
 
-  it('shows the enquiry list count only when something is listed', () => {
-    const button = () => element.querySelector('[data-test="enquiry-list"]')!.textContent!;
-    expect(button()).not.toContain('·');
+  it('keeps the panel working if the list is emptied while it is open', () => {
+    addBeaker();
+    click('[data-test="enquiry-list"]');
 
-    TestBed.inject(EnquiryListService).add({ code: 'BK', name: 'Beaker', size: '250 ml' });
+    list().remove('BK');
     fixture.detectChanges();
 
-    expect(button()).toContain('· 1');
+    expect(listButton()).toBeNull();
+    expect(element.querySelector('app-enquiry-drawer dialog')!.textContent).toContain('Your list is empty');
+    click('[data-test="drawer-close"]');
+    expect(element.querySelector('app-enquiry-drawer')).toBeNull();
   });
 
   const settle = async () => {
@@ -113,11 +141,24 @@ describe('HeaderComponent', () => {
   });
 
   it('returns focus to the enquiry list button when the panel closes', async () => {
+    addBeaker();
     click('[data-test="enquiry-list"]');
     await settle();
     click('[data-test="drawer-close"]');
     await settle();
 
     expect(focused()).toBe('enquiry-list');
+  });
+
+  it('returns focus to the logo when the button has gone because the list was emptied', async () => {
+    addBeaker();
+    click('[data-test="enquiry-list"]');
+    await settle();
+    list().remove('BK');
+    fixture.detectChanges();
+    click('[data-test="drawer-close"]');
+    await settle();
+
+    expect(focused()).toBe('Stien Glassware and Equipments, home');
   });
 });
