@@ -18,7 +18,6 @@ import { FamilyCard, FamilyQuery } from '../../core/models/catalog.model';
 import { CatalogService } from '../../core/services/catalog.service';
 import { EnquiryCtaComponent } from '../../shared/components/enquiry-cta/enquiry-cta.component';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
-import { CataloguePdfBannerComponent } from './catalogue-pdf-banner.component';
 import { FilterKind, FilterPanelComponent, Selected } from './filter-panel.component';
 
 interface Filters extends Selected {
@@ -61,7 +60,7 @@ function queryFor(filters: Filters, page: number): FamilyQuery {
 @Component({
   selector: 'app-catalogue',
   standalone: true,
-  imports: [RouterLink, EnquiryCtaComponent, ProductCardComponent, FilterPanelComponent, CataloguePdfBannerComponent],
+  imports: [RouterLink, EnquiryCtaComponent, ProductCardComponent, FilterPanelComponent],
   templateUrl: './catalogue.component.html',
   styleUrl: './catalogue.component.scss',
 })
